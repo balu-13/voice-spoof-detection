@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Voice Spoofing Detection</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Voice Spoofing Detection</h1>
+
+    <!-- Upload Audio -->
+    <h3>Upload Audio File</h3>
+    <form action="/live_predict" method="post" enctype="multipart/form-data" onsubmit="showLoader()">
+        <input type="file" name="file" accept=".wav" required>
+        <br><br>
+        <button type="submit" class="analyze-btn">Analyze Uploaded Audio</button>
+    </form>
+
+    <hr style="margin:30px 0; border-color:#334155;">
+
+    <!-- Live Recording -->
+    <h3>Live Voice Detection</h3>
+
+    <button id="recordBtn" onclick="startRecording()">🎤 Start Recording</button>
+    <button id="stopBtn" onclick="stopRecording()" disabled>⏹ Stop Recording</button>
+
+    <form action="/live_predict" method="post" enctype="multipart/form-data" onsubmit="showLoader()">
+        <input type="file" name="file" id="audioFile" hidden>
+        <br>
+        <button type="submit" class="analyze-btn">Analyze Live Audio</button>
+    </form>
+
+    <!-- Loader -->
+    <div id="loader" class="loader" style="display:none;">
+        <div class="spinner"></div>
+        <p>Analyzing voice...</p>
+    </div>
+
+    <p class="note">Note: Best results with clear speech (3–6 seconds)</p>
+</div>
+
+<script src="/static/js/script.js"></script>
+</body>
+</html>
